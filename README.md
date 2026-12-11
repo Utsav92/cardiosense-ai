@@ -5,9 +5,9 @@
 > encoders were pretrained on the PhysioNet
 > [Pulse Transit Time PPG Dataset](https://physionet.org/content/pulse-transit-time-ppg/) (ODbL).
 
-[![Apple Watch demo](docs/demo/preview.gif)](docs/demo/CardioSense_Watch_Demo.mp4)
+![Apple Watch demo](docs/demo/demo.gif)
 
-Preview at 3× speed. [Full 78-second video](docs/demo/CardioSense_Watch_Demo.mp4): a self-driving tour
+The 78-second demo ([MP4 version](docs/demo/CardioSense_Watch_Demo.mp4)): a self-driving tour
 recorded in the watchOS Simulator with synthetic data.
 
 A native iPhone + Apple Watch **research demonstrator** for studying signs of hypertension in multimodal
