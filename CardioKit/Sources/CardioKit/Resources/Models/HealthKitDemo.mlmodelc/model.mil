@@ -1,0 +1,88 @@
+program(1.0)
+[buildInfo = dict<tensor<string, []>, tensor<string, []>>({{"coremlc-component-MIL", "3605.1.1"}, {"coremlc-version", "3600.25.1"}, {"coremltools-component-torch", "2.7.0"}, {"coremltools-source-dialect", "TorchScript"}, {"coremltools-version", "9.0"}})]
+{
+    func main<ios17>(tensor<fp32, [1, 14, 10]> daily) {
+            tensor<fp32, [1]> head_1_bias = const()[name = tensor<string, []>("head_1_bias"), val = tensor<fp32, [1]>([0x1.116b86p-11])];
+            tensor<fp32, [1, 32]> head_1_weight = const()[name = tensor<string, []>("head_1_weight"), val = tensor<fp32, [1, 32]>(BLOBFILE(path = tensor<string, []>("@model_path/weights/weight.bin"), offset = tensor<uint64, []>(64)))];
+            tensor<int32, [3]> transpose_0_perm_0 = const()[name = tensor<string, []>("transpose_0_perm_0"), val = tensor<int32, [3]>([1, 0, 2])];
+            tensor<int32, [1]> slice_by_index_1 = const()[name = tensor<string, []>("slice_by_index_1"), val = tensor<int32, [1]>([14])];
+            tensor<fp32, [15, 1, 32]> concat_1 = const()[name = tensor<string, []>("concat_1"), val = tensor<fp32, [15, 1, 32]>(BLOBFILE(path = tensor<string, []>("@model_path/weights/weight.bin"), offset = tensor<uint64, []>(256)))];
+            tensor<int32, [1]> while_loop_0_loop_vars0_0 = const()[name = tensor<string, []>("while_loop_0_loop_vars0_0"), val = tensor<int32, [1]>([0])];
+            tensor<fp32, [14, 1, 10]> transpose_0 = transpose(perm = transpose_0_perm_0, x = daily)[name = tensor<string, []>("transpose_2")];
+            tensor<int32, [1]> while_loop_0_0, tensor<fp32, [15, 1, 32]> while_loop_0_1 = while_loop(loop_vars = (while_loop_0_loop_vars0_0, concat_1))[name = tensor<string, []>("while_loop_0")]
+                (tensor<int32, [1]> while_loop_0_loop_vars0_0_x0_1_1_1_0, tensor<fp32, [15, 1, 32]> concat_1_x0_1_1_1_0) {
+                    tensor<bool, [1]> less_1 = less(x = while_loop_0_loop_vars0_0_x0_1_1_1_0, y = slice_by_index_1)[name = tensor<string, []>("less_1")];
+                } -> (less_1)
+                (tensor<int32, [1]> while_loop_0_loop_vars0_0_x0_1_1_1_1, tensor<fp32, [15, 1, 32]> concat_1_x0_1_1_1_1) {
+                    tensor<int32, []> gather_2_batch_dims_0 = const()[name = tensor<string, []>("gather_2_batch_dims_0"), val = tensor<int32, []>(0)];
+                    tensor<bool, []> gather_2_validate_indices_0 = const()[name = tensor<string, []>("gather_2_validate_indices_0"), val = tensor<bool, []>(false)];
+                    tensor<int32, []> greater_equal_0_y_0 = const()[name = tensor<string, []>("greater_equal_0_y_0"), val = tensor<int32, []>(0)];
+                    tensor<bool, [1]> greater_equal_0 = greater_equal(x = while_loop_0_loop_vars0_0_x0_1_1_1_1, y = greater_equal_0_y_0)[name = tensor<string, []>("greater_equal_0")];
+                    tensor<int32, []> slice_by_index_3 = const()[name = tensor<string, []>("slice_by_index_3"), val = tensor<int32, []>(14)];
+                    tensor<int32, [1]> add_10 = add(x = while_loop_0_loop_vars0_0_x0_1_1_1_1, y = slice_by_index_3)[name = tensor<string, []>("add_10")];
+                    tensor<int32, [1]> select_0 = select(a = while_loop_0_loop_vars0_0_x0_1_1_1_1, b = add_10, cond = greater_equal_0)[name = tensor<string, []>("select_0")];
+                    tensor<int32, []> gather_2_axis_1 = const()[name = tensor<string, []>("gather_2_axis_1"), val = tensor<int32, []>(0)];
+                    tensor<fp32, [1, 1, 10]> gather_2 = gather(axis = gather_2_axis_1, batch_dims = gather_2_batch_dims_0, indices = select_0, validate_indices = gather_2_validate_indices_0, x = transpose_0)[name = tensor<string, []>("gather_2")];
+                    tensor<int32, []> gather_3_batch_dims_0 = const()[name = tensor<string, []>("gather_3_batch_dims_0"), val = tensor<int32, []>(0)];
+                    tensor<bool, []> gather_3_validate_indices_0 = const()[name = tensor<string, []>("gather_3_validate_indices_0"), val = tensor<bool, []>(false)];
+                    tensor<int32, []> slice_by_index_4 = const()[name = tensor<string, []>("slice_by_index_4"), val = tensor<int32, []>(15)];
+                    tensor<int32, [1]> add_11 = add(x = while_loop_0_loop_vars0_0_x0_1_1_1_1, y = slice_by_index_4)[name = tensor<string, []>("add_11")];
+                    tensor<int32, [1]> select_1 = select(a = while_loop_0_loop_vars0_0_x0_1_1_1_1, b = add_11, cond = greater_equal_0)[name = tensor<string, []>("select_1")];
+                    tensor<int32, []> gather_3_axis_1 = const()[name = tensor<string, []>("gather_3_axis_1"), val = tensor<int32, []>(0)];
+                    tensor<fp32, [1, 1, 32]> gather_3 = gather(axis = gather_3_axis_1, batch_dims = gather_3_batch_dims_0, indices = select_1, validate_indices = gather_3_validate_indices_0, x = concat_1_x0_1_1_1_1)[name = tensor<string, []>("gather_3")];
+                    tensor<int32, [1]> squeeze_2_axes_0 = const()[name = tensor<string, []>("squeeze_2_axes_0"), val = tensor<int32, [1]>([0])];
+                    tensor<fp32, [1, 10]> squeeze_2 = squeeze(axes = squeeze_2_axes_0, x = gather_2)[name = tensor<string, []>("squeeze_2")];
+                    tensor<int32, [1]> squeeze_3_axes_0 = const()[name = tensor<string, []>("squeeze_3_axes_0"), val = tensor<int32, [1]>([0])];
+                    tensor<fp32, [1, 32]> squeeze_3 = squeeze(axes = squeeze_3_axes_0, x = gather_3)[name = tensor<string, []>("squeeze_3")];
+                    tensor<fp32, [32, 10]> linear_6_weight_0 = const()[name = tensor<string, []>("linear_6_weight_0"), val = tensor<fp32, [32, 10]>(BLOBFILE(path = tensor<string, []>("@model_path/weights/weight.bin"), offset = tensor<uint64, []>(2240)))];
+                    tensor<fp32, [32]> linear_6_bias_0 = const()[name = tensor<string, []>("linear_6_bias_0"), val = tensor<fp32, [32]>(BLOBFILE(path = tensor<string, []>("@model_path/weights/weight.bin"), offset = tensor<uint64, []>(3584)))];
+                    tensor<fp32, [1, 32]> linear_6 = linear(bias = linear_6_bias_0, weight = linear_6_weight_0, x = squeeze_2)[name = tensor<string, []>("linear_6")];
+                    tensor<fp32, [32, 32]> linear_7_weight_0 = const()[name = tensor<string, []>("linear_7_weight_0"), val = tensor<fp32, [32, 32]>(BLOBFILE(path = tensor<string, []>("@model_path/weights/weight.bin"), offset = tensor<uint64, []>(3776)))];
+                    tensor<fp32, [32]> linear_7_bias_0 = const()[name = tensor<string, []>("linear_7_bias_0"), val = tensor<fp32, [32]>(BLOBFILE(path = tensor<string, []>("@model_path/weights/weight.bin"), offset = tensor<uint64, []>(7936)))];
+                    tensor<fp32, [1, 32]> linear_7 = linear(bias = linear_7_bias_0, weight = linear_7_weight_0, x = squeeze_3)[name = tensor<string, []>("linear_7")];
+                    tensor<fp32, [1, 32]> add_5 = add(x = linear_6, y = linear_7)[name = tensor<string, []>("add_5")];
+                    tensor<fp32, [1, 32]> sigmoid_2 = sigmoid(x = add_5)[name = tensor<string, []>("sigmoid_2")];
+                    tensor<fp32, [32, 10]> linear_8_weight_0 = const()[name = tensor<string, []>("linear_8_weight_0"), val = tensor<fp32, [32, 10]>(BLOBFILE(path = tensor<string, []>("@model_path/weights/weight.bin"), offset = tensor<uint64, []>(8128)))];
+                    tensor<fp32, [32]> linear_8_bias_0 = const()[name = tensor<string, []>("linear_8_bias_0"), val = tensor<fp32, [32]>(BLOBFILE(path = tensor<string, []>("@model_path/weights/weight.bin"), offset = tensor<uint64, []>(9472)))];
+                    tensor<fp32, [1, 32]> linear_8 = linear(bias = linear_8_bias_0, weight = linear_8_weight_0, x = squeeze_2)[name = tensor<string, []>("linear_8")];
+                    tensor<fp32, [32, 32]> linear_9_weight_0 = const()[name = tensor<string, []>("linear_9_weight_0"), val = tensor<fp32, [32, 32]>(BLOBFILE(path = tensor<string, []>("@model_path/weights/weight.bin"), offset = tensor<uint64, []>(9664)))];
+                    tensor<fp32, [32]> linear_9_bias_0 = const()[name = tensor<string, []>("linear_9_bias_0"), val = tensor<fp32, [32]>(BLOBFILE(path = tensor<string, []>("@model_path/weights/weight.bin"), offset = tensor<uint64, []>(13824)))];
+                    tensor<fp32, [1, 32]> linear_9 = linear(bias = linear_9_bias_0, weight = linear_9_weight_0, x = squeeze_3)[name = tensor<string, []>("linear_9")];
+                    tensor<fp32, [1, 32]> add_6 = add(x = linear_8, y = linear_9)[name = tensor<string, []>("add_6")];
+                    tensor<fp32, [1, 32]> sigmoid_3 = sigmoid(x = add_6)[name = tensor<string, []>("sigmoid_3")];
+                    tensor<fp32, [32, 10]> linear_10_weight_0 = const()[name = tensor<string, []>("linear_10_weight_0"), val = tensor<fp32, [32, 10]>(BLOBFILE(path = tensor<string, []>("@model_path/weights/weight.bin"), offset = tensor<uint64, []>(14016)))];
+                    tensor<fp32, [32]> linear_10_bias_0 = const()[name = tensor<string, []>("linear_10_bias_0"), val = tensor<fp32, [32]>(BLOBFILE(path = tensor<string, []>("@model_path/weights/weight.bin"), offset = tensor<uint64, []>(15360)))];
+                    tensor<fp32, [1, 32]> linear_10 = linear(bias = linear_10_bias_0, weight = linear_10_weight_0, x = squeeze_2)[name = tensor<string, []>("linear_10")];
+                    tensor<fp32, [32, 32]> linear_11_weight_0 = const()[name = tensor<string, []>("linear_11_weight_0"), val = tensor<fp32, [32, 32]>(BLOBFILE(path = tensor<string, []>("@model_path/weights/weight.bin"), offset = tensor<uint64, []>(15552)))];
+                    tensor<fp32, [32]> linear_11_bias_0 = const()[name = tensor<string, []>("linear_11_bias_0"), val = tensor<fp32, [32]>(BLOBFILE(path = tensor<string, []>("@model_path/weights/weight.bin"), offset = tensor<uint64, []>(19712)))];
+                    tensor<fp32, [1, 32]> linear_11 = linear(bias = linear_11_bias_0, weight = linear_11_weight_0, x = squeeze_3)[name = tensor<string, []>("linear_11")];
+                    tensor<fp32, [1, 32]> mul_3 = mul(x = sigmoid_2, y = linear_11)[name = tensor<string, []>("mul_3")];
+                    tensor<fp32, [1, 32]> add_7 = add(x = linear_10, y = mul_3)[name = tensor<string, []>("add_7")];
+                    tensor<fp32, [1, 32]> tanh_1 = tanh(x = add_7)[name = tensor<string, []>("tanh_1")];
+                    tensor<fp32, []> sub_1_x_0 = const()[name = tensor<string, []>("sub_1_x_0"), val = tensor<fp32, []>(0x1p+0)];
+                    tensor<fp32, [1, 32]> sub_1 = sub(x = sub_1_x_0, y = sigmoid_3)[name = tensor<string, []>("sub_1")];
+                    tensor<fp32, [1, 32]> mul_4 = mul(x = sub_1, y = tanh_1)[name = tensor<string, []>("mul_4")];
+                    tensor<fp32, [1, 32]> mul_5 = mul(x = sigmoid_3, y = squeeze_3)[name = tensor<string, []>("mul_5")];
+                    tensor<fp32, [1, 32]> add_8 = add(x = mul_4, y = mul_5)[name = tensor<string, []>("add_8")];
+                    tensor<int32, []> add_9_y_0 = const()[name = tensor<string, []>("add_9_y_0"), val = tensor<int32, []>(1)];
+                    tensor<int32, [1]> add_9 = add(x = while_loop_0_loop_vars0_0_x0_1_1_1_1, y = add_9_y_0)[name = tensor<string, []>("add_9")];
+                    tensor<int32, [1]> expand_dims_1_axes_0 = const()[name = tensor<string, []>("expand_dims_1_axes_0"), val = tensor<int32, [1]>([0])];
+                    tensor<fp32, [1, 1, 32]> expand_dims_1 = expand_dims(axes = expand_dims_1_axes_0, x = add_8)[name = tensor<string, []>("expand_dims_1")];
+                    tensor<int32, []> scatter_1_axis_0 = const()[name = tensor<string, []>("scatter_1_axis_0"), val = tensor<int32, []>(0)];
+                    tensor<string, []> scatter_1_mode_0 = const()[name = tensor<string, []>("scatter_1_mode_0"), val = tensor<string, []>("add")];
+                    tensor<bool, []> scatter_1_validate_indices_0 = const()[name = tensor<string, []>("scatter_1_validate_indices_0"), val = tensor<bool, []>(false)];
+                    tensor<fp32, [15, 1, 32]> scatter_1 = scatter(axis = scatter_1_axis_0, data = concat_1_x0_1_1_1_1, indices = add_9, mode = scatter_1_mode_0, updates = expand_dims_1, validate_indices = scatter_1_validate_indices_0)[name = tensor<string, []>("scatter_1")];
+                } -> (add_9, scatter_1);
+            tensor<int32, [3]> out_tmp_begin_0 = const()[name = tensor<string, []>("out_tmp_begin_0"), val = tensor<int32, [3]>([1, 0, 0])];
+            tensor<int32, [3]> out_tmp_end_0 = const()[name = tensor<string, []>("out_tmp_end_0"), val = tensor<int32, [3]>([0, 0, 0])];
+            tensor<bool, [3]> out_tmp_begin_mask_0 = const()[name = tensor<string, []>("out_tmp_begin_mask_0"), val = tensor<bool, [3]>([false, true, true])];
+            tensor<bool, [3]> out_tmp_end_mask_0 = const()[name = tensor<string, []>("out_tmp_end_mask_0"), val = tensor<bool, [3]>([true, true, true])];
+            tensor<fp32, [14, 1, 32]> out_tmp = slice_by_index(begin = out_tmp_begin_0, begin_mask = out_tmp_begin_mask_0, end = out_tmp_end_0, end_mask = out_tmp_end_mask_0, x = while_loop_0_1)[name = tensor<string, []>("out_tmp")];
+            tensor<int32, [3]> out_perm_0 = const()[name = tensor<string, []>("out_perm_0"), val = tensor<int32, [3]>([1, 0, 2])];
+            tensor<int32, [1]> input_1_axes_0 = const()[name = tensor<string, []>("input_1_axes_0"), val = tensor<int32, [1]>([1])];
+            tensor<bool, []> input_1_keep_dims_0 = const()[name = tensor<string, []>("input_1_keep_dims_0"), val = tensor<bool, []>(false)];
+            tensor<fp32, [1, 14, 32]> out = transpose(perm = out_perm_0, x = out_tmp)[name = tensor<string, []>("transpose_1")];
+            tensor<fp32, [1, 32]> embedding = reduce_mean(axes = input_1_axes_0, keep_dims = input_1_keep_dims_0, x = out)[name = tensor<string, []>("input_1")];
+            tensor<fp32, [1, 1]> logit = linear(bias = head_1_bias, weight = head_1_weight, x = embedding)[name = tensor<string, []>("linear_12")];
+        } -> (logit, embedding);
+}

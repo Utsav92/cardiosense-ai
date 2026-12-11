@@ -1,0 +1,11 @@
+.DS_Store
+build/
+.build/
+xcuserdata/
+*.xcuserstate
+.venv/
+__pycache__/
+.pytest_cache/
+ml/data/
+ml/runs/
+*.pt

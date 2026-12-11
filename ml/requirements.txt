@@ -1,0 +1,11 @@
+numpy<2.3
+scipy
+scikit-learn
+torch==2.7.0
+coremltools==9.0
+mlx
+wfdb
+matplotlib
+openpyxl
+h5py
+pytest
